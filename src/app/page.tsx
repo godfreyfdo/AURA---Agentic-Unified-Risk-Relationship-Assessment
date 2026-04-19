@@ -1,23 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { User, KeyRound, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react';
 
 export default function LoginPage() {
-  const router = useRouter();
   const [operatorId, setOperatorId] = useState('');
   const [accessKey, setAccessKey] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [maintainLink, setMaintainLink] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    if (loading) return;
+
     setLoading(true);
-    // Simulate authentication delay
-    setTimeout(() => {
-      router.push('/home');
-    }, 1200);
+
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+
+    if (typeof window !== 'undefined') {
+      window.location.assign('/campaign?source=direct&channel=secure-node');
+    }
   };
 
   return (
@@ -80,7 +82,13 @@ export default function LoginPage() {
         </header>
 
         {/* Form */}
-        <form className="flex flex-col gap-6" onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
+        <form
+          className="flex flex-col gap-6"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            await handleLogin();
+          }}
+        >
           {/* Username Input */}
           <div className="flex flex-col gap-2 group">
             <label className="font-mono text-[0.6875rem] uppercase tracking-widest flex items-center gap-2"
@@ -232,7 +240,7 @@ export default function LoginPage() {
               }}
             >
               <UserPlus size={14} />
-              Request Node Access
+              Request Campaign Invite
             </button>
           </div>
         </form>

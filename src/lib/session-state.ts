@@ -19,6 +19,26 @@ export interface LoanOffer {
   processingFee: number;
 }
 
+export interface SessionMetadata {
+  campaignId: string;
+  source: string;
+  channel: string;
+  startedAt: number;
+  device: string;
+  ipAddress: string;
+  geoLocation: string;
+}
+
+export type ConsentStatus = 'pending' | 'prompted' | 'granted';
+
+export interface AuditEvent {
+  id: string;
+  timestamp: number;
+  category: 'session' | 'consent' | 'stt' | 'identity' | 'risk' | 'policy' | 'offer' | 'disbursement';
+  title: string;
+  detail: string;
+}
+
 export interface SessionState {
   // Phase
   phase: SessionPhase;
@@ -53,6 +73,16 @@ export interface SessionState {
   // WhatsApp state
   whatsappStep: number;
   setWhatsappStep: (step: number) => void;
+
+  // Session metadata and consent
+  sessionMetadata: SessionMetadata | null;
+  setSessionMetadata: (metadata: SessionMetadata) => void;
+  consentStatus: ConsentStatus;
+  setConsentStatus: (status: ConsentStatus) => void;
+
+  // Audit trail
+  auditTrail: AuditEvent[];
+  addAuditEvent: (event: Omit<AuditEvent, 'id' | 'timestamp'>) => void;
 
   // Reset
   reset: () => void;
@@ -103,6 +133,24 @@ export const useSessionStore = create<SessionState>((set) => ({
   whatsappStep: 0,
   setWhatsappStep: (whatsappStep) => set({ whatsappStep }),
 
+  sessionMetadata: null,
+  setSessionMetadata: (sessionMetadata) => set({ sessionMetadata }),
+  consentStatus: 'pending',
+  setConsentStatus: (consentStatus) => set({ consentStatus }),
+
+  auditTrail: [],
+  addAuditEvent: (event) =>
+    set((state) => ({
+      auditTrail: [
+        ...state.auditTrail,
+        {
+          ...event,
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          timestamp: Date.now(),
+        },
+      ],
+    })),
+
   reset: () =>
     set({
       phase: 'idle',
@@ -114,5 +162,8 @@ export const useSessionStore = create<SessionState>((set) => ({
       userInfo: {},
       cameraActive: false,
       whatsappStep: 0,
+      sessionMetadata: null,
+      consentStatus: 'pending',
+      auditTrail: [],
     }),
 }));

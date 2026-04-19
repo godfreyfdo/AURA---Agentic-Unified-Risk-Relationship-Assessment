@@ -18,7 +18,7 @@ export default function HomePage() {
   }, []);
 
   const handleStartChat = () => {
-    router.push('/session');
+    router.push('/campaign?source=home-cta&channel=web');
   };
 
   return (
@@ -80,7 +80,7 @@ export default function HomePage() {
           {/* Init Button */}
           {!scrolled && (
             <button
-              onClick={() => router.push('/session')}
+              onClick={() => router.push('/campaign?source=home-init&channel=web')}
               className="text-xs font-bold tracking-widest uppercase transition-colors rounded-full px-4 py-1.5"
               style={{
                 background: 'rgba(6,182,212,0.1)',

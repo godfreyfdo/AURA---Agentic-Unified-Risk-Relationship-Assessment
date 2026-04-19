@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Download, MessageCircle, Home, Trophy, Clock, Shield, Sparkles } from 'lucide-react';
 import GlowButton from '@/components/shared/GlowButton';
 import ParticleField from '@/components/shared/ParticleField';
+import { useSessionStore } from '@/lib/session-state';
 
 function ConfettiPiece({ index }: { index: number }) {
   const style = useMemo(() => ({
@@ -39,6 +40,9 @@ function ConfettiPiece({ index }: { index: number }) {
 export default function SuccessPage() {
   const router = useRouter();
   const [countdown, setCountdown] = useState(89 * 60); // 89 minutes
+  const auditTrail = useSessionStore((s) => s.auditTrail);
+  const loanOffer = useSessionStore((s) => s.loanOffer);
+  const userInfo = useSessionStore((s) => s.userInfo);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -301,6 +305,83 @@ export default function SuccessPage() {
               </span>
             </div>
           ))}
+        </motion.div>
+
+        {/* Audit Trail */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.1 }}
+          style={{
+            padding: '24px',
+            borderRadius: '20px',
+            background: 'rgba(13, 24, 41, 0.6)',
+            backdropFilter: 'blur(20px)',
+            border: '1px solid rgba(59, 130, 246, 0.15)',
+            width: '100%',
+          }}
+        >
+          <div style={{
+            fontSize: '11px',
+            fontWeight: 700,
+            color: '#64748b',
+            letterSpacing: '0.1em',
+            fontFamily: "'JetBrains Mono', monospace",
+            marginBottom: '16px',
+          }}>
+            AUDIT TRAIL
+          </div>
+
+          <div style={{ display: 'grid', gap: '12px' }}>
+            {auditTrail.slice(-6).map((event) => (
+              <div key={event.id} style={{
+                padding: '12px 14px',
+                borderRadius: '12px',
+                background: 'rgba(4, 8, 18, 0.55)',
+                border: '1px solid rgba(100,116,139,0.14)',
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginBottom: '6px' }}>
+                  <span style={{ color: '#06b6d4', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                    {event.category}
+                  </span>
+                  <span style={{ color: '#64748b', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace" }}>
+                    {new Date(event.timestamp).toLocaleTimeString()}
+                  </span>
+                </div>
+                <div style={{ color: '#e2e8f0', fontSize: '13px', fontWeight: 600, marginBottom: '4px' }}>
+                  {event.title}
+                </div>
+                <div style={{ color: '#94a3b8', fontSize: '12px', lineHeight: 1.5 }}>
+                  {event.detail}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Decision Snapshot */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.15 }}
+          style={{
+            padding: '24px',
+            borderRadius: '20px',
+            background: 'rgba(16, 185, 129, 0.06)',
+            border: '1px solid rgba(16, 185, 129, 0.18)',
+            width: '100%',
+          }}
+        >
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#10b981', letterSpacing: '0.1em', fontFamily: "'JetBrains Mono', monospace", marginBottom: '12px' }}>
+            DECISION SNAPSHOT
+          </div>
+          <div style={{ display: 'grid', gap: '8px', fontSize: '13px', color: '#e2e8f0' }}>
+            <div>Consent: <strong style={{ color: '#10b981' }}>{userInfo.consent ?? 'pending'}</strong></div>
+            <div>Age: <strong style={{ color: '#10b981' }}>{userInfo.age_estimate ? `${userInfo.age_estimate} yrs` : 'pending'}</strong></div>
+            <div>Risk band: <strong style={{ color: '#10b981' }}>{userInfo.risk_band ?? 'pending'}</strong></div>
+            <div>Policy: <strong style={{ color: '#10b981' }}>{userInfo.policy_result ?? 'pending'}</strong></div>
+            <div>Offer: <strong style={{ color: '#10b981' }}>{loanOffer ? `₹${loanOffer.amount.toLocaleString('en-IN')}` : 'pending'}</strong></div>
+          </div>
         </motion.div>
 
         {/* WhatsApp notification preview */}
