@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURA Secure Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..700&amp;family=Source+Code+Pro:wght@300..700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#89d4cd",
+                        "secondary-container": "#369ea7",
+                        "on-tertiary-container": "#0b6660",
+                        "surface-bright": "#2c3b42",
+                        "surface": "#06151b",
+                        "inverse-surface": "#d4e5ee",
+                        "on-tertiary": "#003734",
+                        "on-background": "#d4e5ee",
+                        "on-secondary-container": "#002f33",
+                        "on-surface": "#d4e5ee",
+                        "on-secondary": "#00363b",
+                        "on-error": "#690005",
+                        "tertiary": "#b1fef6",
+                        "primary-fixed": "#61f8f8",
+                        "error": "#ffb4ab",
+                        "outline": "#859493",
+                        "on-primary-container": "#006566",
+                        "surface-container-highest": "#28373e",
+                        "secondary-fixed": "#91f2fb",
+                        "on-secondary-fixed-variant": "#004f55",
+                        "outline-variant": "#3c4949",
+                        "on-primary": "#003737",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#021016",
+                        "secondary-fixed-dim": "#74d5df",
+                        "secondary": "#74d5df",
+                        "on-primary-fixed-variant": "#004f50",
+                        "primary": "#a4fffe",
+                        "primary-fixed-dim": "#3adbdb",
+                        "on-tertiary-fixed-variant": "#00504b",
+                        "on-secondary-fixed": "#002022",
+                        "on-tertiary-fixed": "#00201e",
+                        "primary-container": "#4de8e8",
+                        "surface-dim": "#06151b",
+                        "surface-variant": "#28373e",
+                        "background": "#06151b",
+                        "on-primary-fixed": "#002020",
+                        "on-surface-variant": "#bac9c9",
+                        "inverse-on-surface": "#233339",
+                        "tertiary-fixed": "#a4f0e9",
+                        "inverse-primary": "#006a6a",
+                        "surface-container": "#122228",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#0e1e24",
+                        "surface-tint": "#3adbdb",
+                        "surface-container-high": "#1d2c32",
+                        "tertiary-container": "#95e1da"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Source Code Pro", "monospace"],
+                        "mono": ["Source Code Pro", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+</head>
+<body class="font-body min-h-screen flex items-center justify-center relative overflow-hidden bg-background">
+<!-- Ambient Background -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary-container/5 rounded-full blur-[100px]"></div>
+<div class="absolute inset-0 bg-[linear-gradient(rgba(40,55,62,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(40,55,62,0.02)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+</div>
+<!-- Login Container -->
+<main class="relative z-10 w-full max-w-md p-8 md:p-12 bg-surface-variant/40 backdrop-blur-[20px] border border-outline-variant/15 shadow-[0_0_30px_rgba(77,232,232,0.05)] flex flex-col gap-8">
+<!-- Header -->
+<header class="flex flex-col items-center gap-4 text-center">
+<div class="w-16 h-16 bg-surface-container-highest flex items-center justify-center border border-outline-variant/30 shadow-[0_0_15px_rgba(77,232,232,0.1)]">
+<span class="material-symbols-outlined text-4xl text-primary drop-shadow-[0_0_8px_rgba(164,255,254,0.5)]">fingerprint</span>
+</div>
+<div>
+<h1 class="font-headline text-3xl text-primary font-bold tracking-tighter uppercase drop-shadow-[0_0_8px_rgba(164,255,254,0.3)]">AURA.OS</h1>
+<p class="font-label text-xs text-on-surface-variant tracking-[0.2em] mt-2 uppercase">Secure Node Authentication</p>
+</div>
+</header>
+<!-- Form -->
+<form class="flex flex-col gap-6">
+<!-- Username Input -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label text-[0.6875rem] text-primary uppercase tracking-widest flex items-center gap-2" for="username">
+<span class="w-1.5 h-1.5 bg-primary block"></span>
+                    Operator ID
+                </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">person</span>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant text-on-surface font-mono text-sm py-3 pl-10 pr-4 focus:ring-0 focus:border-primary focus:bg-surface-container-low transition-colors placeholder:text-outline-variant/50 focus:shadow-[0_2px_10px_rgba(164,255,254,0.15)]" id="username" placeholder="Enter Operator ID..." type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label text-[0.6875rem] text-primary uppercase tracking-widest flex items-center gap-2" for="password">
+<span class="w-1.5 h-1.5 bg-primary block"></span>
+                    Access Key
+                </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">key</span>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant text-on-surface font-mono text-sm py-3 pl-10 pr-4 focus:ring-0 focus:border-primary focus:bg-surface-container-low transition-colors placeholder:text-outline-variant/50 focus:shadow-[0_2px_10px_rgba(164,255,254,0.15)]" id="password" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Options -->
+<div class="flex items-center justify-between mt-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer appearance-none w-4 h-4 bg-surface-container-highest border border-outline-variant checked:bg-primary checked:border-primary transition-colors" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-[12px] text-on-primary opacity-0 peer-checked:opacity-100 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">check</span>
+</div>
+<span class="font-label text-[0.6875rem] text-on-surface-variant uppercase tracking-wider group-hover:text-primary transition-colors">Maintain Link</span>
+</label>
+<a class="font-label text-[0.6875rem] text-primary uppercase tracking-wider hover:text-primary-fixed drop-shadow-[0_0_4px_rgba(164,255,254,0.3)] transition-colors" href="#">Reset Key?</a>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4 mt-4">
+<button class="w-full bg-[linear-gradient(90deg,var(--tw-colors-primary),var(--tw-colors-primary-container))] text-on-primary font-headline font-bold text-sm uppercase py-4 tracking-widest hover:brightness-110 hover:shadow-[0_0_15px_rgba(164,255,254,0.4)] transition-all active:scale-[0.98] flex justify-center items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">login</span>
+                    Initialize Sequence
+                </button>
+<button class="w-full bg-surface-container-highest text-on-surface font-label text-[0.6875rem] uppercase py-3 tracking-widest border border-outline-variant/20 hover:border-primary/50 hover:text-primary transition-colors flex justify-center items-center gap-2 group" type="button">
+<span class="material-symbols-outlined text-xs group-hover:text-primary transition-colors">add_circle</span>
+                    Request Node Access
+                </button>
+</div>
+</form>
+<!-- Footer / Status -->
+<footer class="mt-4 pt-6 border-t border-outline-variant/20 flex flex-col items-center gap-2">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 bg-primary animate-pulse shadow-[0_0_8px_rgba(164,255,254,0.8)]"></div>
+<span class="font-label text-[0.6875rem] text-on-surface-variant uppercase tracking-widest">Network Status: Nominal</span>
+</div>
+<p class="font-label text-[0.6875rem] text-outline uppercase tracking-widest text-center mt-2">v2.0.4-KINETIC | ENCRYPTED CONNECTION</p>
+</footer>
+</main>
+</body></html>
